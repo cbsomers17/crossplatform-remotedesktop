@@ -1,0 +1,12 @@
+{
+  "name": "crossplatform-rdp-client-example",
+  "version": "1.0.0",
+  "description": "Example usage of CrossPlatform RDP Client",
+  "main": "example.js",
+  "scripts": {
+    "start": "ts-node example.ts"
+  },
+  "dependencies": {
+    "ts-node": "^10.9.2"
+  }
+}

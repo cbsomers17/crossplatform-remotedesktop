@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrossPlatform RDP Client</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="app-title">RDP Client</h1>
+                <span id="deviceId" class="device-id"></span>
+            </div>
+            <div class="header-right">
+                <button id="newConnectionBtn" class="btn btn-primary">
+                    <span>➕</span> New Connection
+                </button>
+                <button id="settingsBtn" class="btn btn-secondary">
+                    <span>⚙️</span> Settings
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>Connections</h3>
+                    <div id="connectionsList" class="connections-list">
+                        <!-- Connection items will be populated here -->
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Statistics</h3>
+                    <div id="statistics" class="statistics">
+                        <div class="stat-item">
+                            <span class="stat-label">Active:</span>
+                            <span id="activeStat" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total:</span>
+                            <span id="totalStat" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Viewer Area -->
+            <main class="viewer-area">
+                <div id="viewerContainer" class="viewer-container">
+                    <div id="welcomeScreen" class="welcome-screen">
+                        <div class="welcome-content">
+                            <h2>Welcome to CrossPlatform RDP Client</h2>
+                            <p>Create a new connection to get started</p>
+                            <button id="welcomeNewConnectionBtn" class="btn btn-large btn-primary">
+                                Create Connection
+                            </button>
+                        </div>
+                    </div>
+                    <canvas id="rdpCanvas" class="rdp-canvas" style="display: none;"></canvas>
+                </div>
+                <div id="statusBar" class="status-bar">
+                    <span id="statusText">Ready</span>
+                    <span id="connectionStatus" class="connection-status disconnected">Disconnected</span>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Connection Dialog -->
+    <dialog id="connectionDialog" class="dialog">
+        <div class="dialog-header">
+            <h2>New Connection</h2>
+            <button id="closeDialogBtn" class="close-btn">✖</button>
+        </div>
+        <div class="dialog-content">
+            <form id="connectionForm">
+                <div class="form-group">
+                    <label for="hostInput">Host:</label>
+                    <input type="text" id="hostInput" required placeholder="192.168.1.100">
+                </div>
+                <div class="form-group">
+                    <label for="portInput">Port:</label>
+                    <input type="number" id="portInput" value="3389" required>
+                </div>
+                <div class="form-group">
+                    <label for="usernameInput">Username:</label>
+                    <input type="text" id="usernameInput" placeholder="administrator">
+                </div>
+                <div class="form-group">
+                    <label for="passwordInput">Password:</label>
+                    <input type="password" id="passwordInput">
+                </div>
+                <div class="form-group">
+                    <label for="domainInput">Domain (optional):</label>
+                    <input type="text" id="domainInput">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="autoConnectCheck" checked>
+                        Auto-connect
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create & Connect</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Settings Dialog -->
+    <dialog id="settingsDialog" class="dialog">
+        <div class="dialog-header">
+            <h2>Settings</h2>
+            <button id="closeSettingsBtn" class="close-btn">✖</button>
+        </div>
+        <div class="dialog-content">
+            <div class="settings-section">
+                <h3>Cloud Storage</h3>
+                <div class="form-group">
+                    <label for="cloudProviderSelect">Provider:</label>
+                    <select id="cloudProviderSelect">
+                        <option value="azure">Azure Blob Storage</option>
+                        <option value="aws">AWS S3</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="storageAccountInput">Storage Account:</label>
+                    <input type="text" id="storageAccountInput">
+                </div>
+                <div class="form-group">
+                    <label for="containerInput">Container/Bucket:</label>
+                    <input type="text" id="containerInput">
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>Display</h3>
+                <div class="form-group">
+                    <label for="resolutionSelect">Resolution:</label>
+                    <select id="resolutionSelect">
+                        <option value="1920x1080">1920x1080</option>
+                        <option value="1680x1050">1680x1050</option>
+                        <option value="1366x768">1366x768</option>
+                        <option value="1280x720">1280x720</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

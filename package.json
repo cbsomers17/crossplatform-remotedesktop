@@ -1,0 +1,70 @@
+{
+  "name": "crossplatform-rdp-client",
+  "version": "1.0.0",
+  "description": "Cross-platform Remote Desktop Protocol client with unique device identification and cloud storage integration",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "tsc -w & electron .",
+    "build": "tsc",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "test": "jest"
+  },
+  "keywords": [
+    "rdp",
+    "remote-desktop",
+    "cross-platform",
+    "electron",
+    "vnc"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@azure/storage-blob": "^12.17.0",
+    "aws-sdk": "^1.18.0",
+    "crypto-js": "^4.2.0",
+    "electron-store": "^8.1.0",
+    "node-machine-id": "^1.1.12",
+    "systeminformation": "^5.21.20",
+    "uuid": "^9.0.1",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "@types/aws-sdk": "^0.0.42",
+    "@types/crypto-js": "^4.2.2",
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.10.0",
+    "@types/ws": "^8.5.8",
+    "electron": "^40.0.0",
+    "electron-builder": "^26.5.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.3.0"
+  },
+  "build": {
+    "appId": "com.rdpclient.app",
+    "productName": "CrossPlatform RDP Client",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  }
+}
